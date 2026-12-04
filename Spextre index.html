@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spextre - The Ultimate Hub For Reusable Code Components</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+body{background:#08081a;color:#fff}
+a{color:#00d4ff;text-decoration:none}
+/* ===== LANDING PAGE ===== */
+.landing{display:block;max-width:1150px;margin:0 auto;padding:0 20px}
+.landing-nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;position:sticky;top:0;background:#08081a;z-index:50}
+.logo{font-weight:900;font-size:22px;letter-spacing:2px}.logo span{color:#00d4ff}
+.nav-links{display:flex;gap:24px;font-size:14px;color:#8a94a8}
+.nav-links a{color:#ccc;cursor:pointer}.nav-links a:hover{color:#fff}
+.btn-blue{background:#2563eb;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
+.btn-ghost{background:#1e293b;color:#fff;border:0;padding:11px 16px;border-radius:10px;cursor:pointer;font-size:14px}
+.btn-white{background:#fff;color:#111;border:0;padding:13px 24px;border-radius:25px;font-weight:700;cursor:pointer}
+.hero-new{display:flex;gap:30px;padding:40px 0;align-items:center}
+.hero-left{flex:1}.hero-left h1{font-size:46px;line-height:1.15;font-weight:900}.hero-left h1 span{color:#3b82f6}
+.hero-left p{color:#b0b0c8;line-height:1.6;margin:18px 0}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-right{flex:1;position:relative}.hero-right img{width:100%;height:380px;object-fit:cover;border-radius:50% 50% 20px 20px;border:4px solid #1e3a8a}
+.hero-overlay{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);padding:8px 16px;border-radius:20px;font-size:13px;white-space:nowrap}
+.avatar-row{display:flex;gap:10px;align-items:center;margin-top:20px;color:#ccc;font-size:13px}
+.marquee{background:#3b82f6;overflow:hidden;padding:10px 0;white-space:nowrap;margin:10px -20px}.marquee-track{display:inline-block;animation:scroll 20s linear infinite}.marquee-track span{margin:0 18px;font-weight:700}@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.section{padding:45px 0}.center{text-align:center}.sub{color:#8a94a8;font-size:14px;line-height:1.6;margin:10px 0 25px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#0f1626;border:1px solid #1e293b;border-radius:14px;padding:18px}.card h3{margin:8px 0;font-size:16px}.card p{color:#8a94a8;font-size:13px;line-height:1.6}
+.card-blue{background:#2563eb;padding:20px;border-radius:14px}.card-blue p{color:#e0eaff}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.step{display:flex;gap:14px;background:#0f1626;padding:16px;border-radius:12px;margin:12px 0;text-align:left}
+.about-card{background:#0f1626;padding:24px;border-radius:14px;text-align:left}.about-card p{color:#a0a8c0;line-height:1.6;margin:10px 0}
+.categories{background:#2e2a8a;margin:20px -20px;padding:40px 20px}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cat-card{background:#1e1b5e;padding:16px;border-radius:16px;border:1px solid #4a44a0;text-align:left}.cat-card img{width:100%;height:190px;object-fit:cover;border-radius:12px}.cat-card h3{margin:12px 0 6px}.cat-card p{color:#c0c0e0;font-size:13px;line-height:1.5}
+.faq-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;text-align:left}.faq-item{background:#1a1a4a;border-radius:10px;margin:10px 0;overflow:hidden}.faq-item button{width:100%;background:none;border:none;color:#fff;padding:16px;text-align:left;display:flex;justify-content:space-between;cursor:pointer;font-weight:600}.faq-item p{display:none;padding:0 16px 16px;color:#b0b0c8;font-size:13px}.faq-item.open p{display:block}.faq-right img{width:100%;height:320px;object-fit:cover;border-radius:16px}
+.footer{text-align:center;padding:30px 0;color:#5a6478;font-size:12px;border-top:1px solid #1e293b;margin-top:20px}
+.preview{max-width:900px;margin:20px auto;background:#0f1626;border:1px solid #1e293b;border-radius:16px;padding:16px;text-align:left}
+.preview-top{display:flex;gap:8px;margin-bottom:12px}.dot{width:10px;height:10px;border-radius:50%}.dot.r{background:#ef4444}.dot.y{background:#facc15}.dot.g{background:#22c55e}
+.code-box{background:#070b16;border:1px solid #1e293b;border-radius:10px;padding:14px;font-family:monospace;font-size:13px;line-height:1.7;overflow:auto;white-space:pre-wrap}
+/* ===== AUTH MODAL ===== */
+.auth-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+.auth-box{background:#0f1626;border:1px solid #1e293b;border-radius:18px;padding:26px;width:100%;max-width:420px;position:relative}
+.close{position:absolute;top:14px;right:16px;cursor:pointer;font-size:18px;color:#888}
+.auth-tabs{display:flex;gap:8px;margin:16px 0}.auth-tabs button{flex:1;padding:10px;border-radius:8px;border:0;cursor:pointer;font-weight:700}.auth-tabs button.active{background:#2563eb;color:#fff}.auth-tabs button:not(.active){background:#1e293b;color:#aaa}
+input,select,textarea{width:100%;background:#0f1626;border:1px solid #1e293b;color:#fff;padding:12px;border-radius:8px;outline:none;margin-bottom:10px;font-size:13px}
+.social-btn{width:100%;padding:12px;border-radius:10px;border:1px solid #1e293b;cursor:pointer;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px}
+.google{background:#fff;color:#000}.github{background:#111;color:#fff}
+.divider{text-align:center;color:#5a6478;font-size:12px;margin:14px 0}
+/* ===== DASHBOARD - HIDDEN BY DEFAULT - THIS IS THE FIX ===== */
+.app{display:none;min-height:100vh}
+.sidebar{width:210px;background:#070b16;border-right:1px solid #1a2233;padding:18px 12px;position:fixed;height:100vh;left:0;top:0;z-index:10}
+.nav-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;cursor:pointer;font-size:13.5px;color:#8a94a8;margin-bottom:2px}
+.nav-item:hover,.nav-item.active{background:#111a2e;color:#fff}.nav-item.active{border-left:3px solid #00d4ff}
+.section-label{font-size:10px;letter-spacing:1px;color:#5a6478;padding:16px 12px 6px;text-transform:uppercase}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#00d4ff,#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+.bottom{position:absolute;bottom:16px;left:12px;right:12px}
+.main{margin-left:210px;flex:1;padding:20px 22px;max-width:1100px;width:100%}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.search{flex:1;max-width:420px;background:#0f1626;border:1px solid #1e293b;border-radius:20px;padding:10px 14px;display:flex;gap:8px;align-items:center}
+.search input{background:transparent;border:0;outline:none;color:#fff;width:100%;font-size:13px;margin:0;padding:0}
+.top-right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:#0f1626;border:1px solid #1e293b;display:flex;align-items:center;justify-content:center;cursor:pointer}
+h1{font-size:24px;font-weight:800}.sub{color:#8a94a8;font-size:13px;margin:4px 0 16px}
+.card2{background:#0f1626;border:1px solid #1e293b;border-radius:14px;padding:16px}
+.streak-num{font-size:28px;font-weight:900}.progress{height:6px;background:#1e293b;border-radius:10px;margin-top:10px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,#00d4ff,#f5c400);width:65%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat b{font-size:22px}.stat small{color:#8a94a8;font-size:11px}.stat .up{color:#22c55e;font-size:11px}.stat.active{border:1px solid #00d4ff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.list-item{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #1a2233;font-size:13px;gap:8px}
+.tag{font-size:10px;padding:3px 7px;border-radius:20px;background:#1e293b;display:inline-block}.tag.blue{background:#0e2a3a;color:#00d4ff}.tag.purple{background:#2a1a3a;color:#c084fc}.tag.green{background:#0e2a1a;color:#22c55e}
+.snip-top{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.btn-green{background:#22c55e;color:#000;border:0;padding:10px 14px;border-radius:8px;font-weight:800;cursor:pointer}
+.snip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.snip-card{background:#0f1626;border:1px solid #1e293b;border-radius:14px;padding:14px;cursor:pointer}.snip-card:hover{border-color:#00d4ff}.snip-card h3{font-size:14px;margin:8px 0 6px;line-height:1.4}.snip-card p{font-size:12px;color:#8a94a8;line-height:1.5}
+.badge{font-size:11px;padding:4px 8px;border-radius:6px;background:#1e293b}
+.detail-grid{display:grid;grid-template-columns:1fr 280px;gap:14px}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.editor-area{width:100%;min-height:320px;background:#070b16;color:#e2e8f0;font-family:monospace;font-size:13px;line-height:1.7;border:1px solid #1e293b;border-radius:10px;padding:14px;outline:none;resize:vertical}
+.output{background:#fff;color:#111;border-radius:10px;padding:14px;min-height:320px;font-family:monospace;font-size:13px;white-space:pre-wrap;overflow:auto}
+.tab-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.tab-row button{padding:8px 12px;border-radius:20px;border:0;background:#1e293b;color:#fff;cursor:pointer;font-size:12px}.tab-row button.active{background:#2563eb}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:12px 18px;border-radius:20px;font-weight:700;font-size:13px;display:none;z-index:999}
+@media(max-width:900px){.nav-links{display:none}.hero-new{flex-direction:column}.grid-3,.grid-2,.split,.faq-wrap{grid-template-columns:1fr}.sidebar{display:none}.main{margin-left:0;padding:14px}.stats{grid-template-columns:1fr 1fr}.grid2,.snip-grid,.snip-top,.detail-grid,.editor-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ============ LANDING PAGE - SHOWS FIRST ============ -->
+<div id="landingPage" class="landing">
+  <div class="landing-nav">
+    <div class="logo">SPECTRE</div>
+    <div class="nav-links"><a onclick="scrollToId('features')">Product</a><a onclick="scrollToId('how')">Solution</a><a onclick="scrollToId('features')">Features</a><a onclick="scrollToId('categories')">Components</a></div>
+    <div style="display:flex;gap:8px"><button class="btn-ghost" onclick="openAuth('login')">Login</button><button class="btn-blue" onclick="openAuth('signup')">Get Started</button></div>
+  </div>
+  <div class="hero-new">
+    <div class="hero-left">
+      <h1>The Ultimate Hub<br>For <span>Reusable Code</span><br>Components</h1>
+      <p>Stop reinventing the wheel. Discover, share and manage high quality code snippets, templates and components across frontend, backend, ML & DevOps, all in one searchable, version-controlled platform.</p>
+      <div class="hero-btns">
+        <button class="btn-blue" style="padding:14px 22px" onclick="openAuth('signup')">Join Spextre</button>
+        <button class="btn-white" onclick="openDemo()">▶ Watch Demo</button>
+      </div>
+      <div class="avatar-row"><span>👨‍💻 👩‍💻 🧑‍💻</span><strong>Join 1,000+ developers</strong></div>
+    </div>
+    <div class="hero-right">
+      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80" alt="Developer">
+      <div class="hero-overlay">Join 1,000+ developers</div>
+    </div>
+  </div>
+  <div class="marquee"><div class="marquee-track"><span>Web Developers ⚙</span><span>DevOps ⚙</span><span>ML Engineers ⚙</span><span>Recruiters ⚙</span><span>UI/UX Designers ⚙</span><span>Tech Teams ⚙</span><span>Web Developers ⚙</span><span>DevOps ⚙</span></div></div>
+  <div class="section" id="features">
+    <h2 class="center">Why Choose Spextre?</h2>
+    <p class="center sub">With spextre, experience efficiency at your fingertips,<br>streamline development and unlock endless possibilities through code reuse and collaboration.</p>
+    <div class="grid-3">
+      <div class="card"><div style="font-size:28px">⌨️</div><h3>IDE Integrations</h3><p>Access Spextre directly from your favorite IDE, VS Code, IntelliJ and more. Stay in flow without switching tabs.</p></div>
+      <div class="card-blue"><div style="font-size:28px">🔗</div><h3>Version Control & Dependencies</h3><p>Keep track of every version, manage dependencies automatically and never break your project again.</p></div>
+      <div class="card"><div style="font-size:28px">🔍</div><h3>Smart Search & Metadata</h3><p>Find the perfect snippet in seconds. Search by language, framework, tags and community ratings.</p></div>
+    </div>
+    <div class="preview" id="preview" style="margin-top:25px">
+      <div class="preview-top"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span style="font-size:12px;color:#8a94a8;margin-left:8px">useLocalStorage.js - Spextre</span></div>
+      <div class="code-box">import { useState, useEffect } from 'react';
+export function useLocalStorage(key, initial) {
+  const [value, setValue] = useState(() => {
+    try { const item = window.localStorage.getItem(key);
+      return item ? JSON.parse(item) : initial;
+    } catch { return initial; }
+  });
+  useEffect(() => { window.localStorage.setItem(key, JSON.stringify(value)); }, [key, value]);
+  return [value, setValue];
+}
+// ⭐ 124 stars • 3.7K views • Saved by Nife</div>
+    </div>
+    <div class="grid-3" style="margin-top:20px">
+      <div class="card"><div style="font-size:28px">✂️</div><h3>Save Any Snippet</h3><p>React, Python, JS, CSS, Tailwind - save once, reuse forever.</p></div>
+      <div class="card"><div style="font-size:28px">🔥</div><h3>Daily Streak</h3><p>Save code every day, build your streak. Don't break the chain.</p></div>
+      <div class="card"><div style="font-size:28px">⭐</div><h3>Get Stars & Badges</h3><p>Others star your code. Earn badges. Build your reputation.</p></div>
+    </div>
+  </div>
+  <div class="section split" id="how">
+    <div>
+      <h2>How It Works</h2><p class="sub">A closer look to it's innovative approach.</p>
+      <div class="step"><span>☁️</span><div><h4>Upload & Discover</h4><p style="color:#8a94a8;font-size:13px">Upload your code or discover components from the community.</p></div></div>
+      <div class="step"><span>🔍</span><div><h4>Preview & Integrate</h4><p style="color:#8a94a8;font-size:13px">Preview live, copy and integrate in one click.</p></div></div>
+      <div class="step"><span>👥</span><div><h4>Collaborate & Improve</h4><p style="color:#8a94a8;font-size:13px">Rate, comment and improve components together.</p></div></div>
+    </div>
+    <div class="about-card">
+      <h2>About Us</h2>
+      <p>SPEXTRE is a platform owned by DevInnovers Community. It is a community-driven platform built to empower the modern tech ecosystem, uniting developers, designers, DevOps engineers, ML/AI learning practitioners and other innovators in one collaborative space.</p>
+      <p>SPEXTRE is not just a tool, it is a growing network of makers working together to save time, reduce redundancy and accelerate innovation.</p>
+      <button class="btn-blue" onclick="scrollToId('categories')">EXPLORE MORE</button>
+    </div>
+  </div>
+  <div class="categories" id="categories">
+    <h2 class="center">Explore Categories</h2>
+    <p class="center sub">Learn how Spextre's cutting-edge tools can Streamline your development.</p>
+    <div class="grid-2">
+      <div class="cat-card"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&q=80"><h3>DevOps Engineer</h3><p>CI/CD pipelines, Docker templates, Infra Scripts. Effortless deployment and monitoring.</p><a href="#" onclick="openAuth('signup');return false" style="color:#60a5fa;font-weight:700;display:block;margin-top:10px">Explore →</a></div>
+      <div class="cat-card"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80"><h3>Backend Web Development</h3><p>Auth templates, API handlers, database schemas. Power your server-side with reusable APIs.</p><a href="#" onclick="openAuth('signup');return false" style="color:#60a5fa;font-weight:700;display:block;margin-top:10px">Explore →</a></div>
+    </div>
+    <div class="card" style="text-align:center;padding:30px;margin-top:20px;background:linear-gradient(135deg,#1e293b,#0f1626)">
+      <h2>Ready to save your first snippet?</h2><p style="color:#8a94a8;margin:10px 0">Join 18,000+ developers already using Spextre</p>
+      <button class="btn-blue" style="padding:14px 24px" onclick="openAuth('signup')">Get Started Free →</button>
+    </div>
+  </div>
+  <div class="section" id="faq">
+    <h2 class="center">Frequently Asked<br><span style="color:#3b82f6">Questions.</span></h2>
+    <div class="faq-wrap">
+      <div>
+        <h3>Get answers to common questions about Spextre and unlock it's full potential!!</h3>
+        <div class="faq-item"><button onclick="toggleFaq(this)">How does Spextre work? <span>+</span></button><p>Spextre is a development platform that streamlines the process of finding, sharing and managing reusable code snippets.</p></div>
+        <div class="faq-item"><button onclick="toggleFaq(this)">How do I contact the Spextre team? <span>+</span></button><p>You can contact us from the dashboard support section or email support@spextre.com</p></div>
+        <div class="faq-item"><button onclick="toggleFaq(this)">How do I integrate Spextre with my existing Project? <span>+</span></button><p>Copy the snippet, use our VS Code extension, or install via npm. It takes less than 2 minutes.</p></div>
+        <div class="faq-item"><button onclick="toggleFaq(this)">How does Spextre handle security and data protection? <span>+</span></button><p>All code is encrypted, versioned and you control who can see your private snippets.</p></div>
+        <div class="faq-item"><button onclick="toggleFaq(this)">Do you offer a free trial? <span>+</span></button><p>Yes, the Free plan is free forever. No credit card required.</p></div>
+      </div>
+      <div class="faq-right"><img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&q=80"></div>
+    </div>
+  </div>
+  <div class="footer">© 2026 Spextre • Made for developers • Privacy • Terms • GitHub</div>
+</div>
+
+<!-- ============ AUTH MODAL ============ -->
+<div id="authOverlay" class="auth-overlay">
+  <div class="auth-box">
+    <span class="close" onclick="closeAuth()">✕</span>
+    <div style="font-size:24px;font-weight:900">✦ Spextre</div>
+    <p style="color:#8a94a8;font-size:13px;margin-top:6px" id="authSubtitle">Welcome back! Log in to continue.</p>
+    <button class="social-btn google" onclick="loginWithGoogle()"> <span style="font-size:18px">G</span> Continue with Google </button>
+    <button class="social-btn github" onclick="loginWithGithub()"> <span style="font-size:18px">◉</span> Continue with GitHub </button>
+    <div class="divider">— OR WITH EMAIL —</div>
+    <div class="auth-tabs"><button id="tabLogin" class="active" onclick="switchAuth('login')">Log In</button><button id="tabSignup" onclick="switchAuth('signup')">Sign Up</button></div>
+    <div id="signupNameWrap" style="display:none"><input id="authName" placeholder="Full name - e.g. Nife"></div>
+    <input id="authEmail" placeholder="Email - e.g. nife@spextre.dev">
+    <input id="authPass" type="password" placeholder="Password - min 4 chars">
+    <button class="btn-blue" style="width:100%;padding:12px" onclick="doAuth()" id="authBtn">Log In →</button>
+    <button class="btn-ghost" style="width:100%;padding:10px;margin-top:8px" onclick="demoLogin()">⚡ Continue as Demo - Nife</button>
+    <p style="font-size:11px;color:#5a6478;text-align:center;margin-top:10px">Demo: demo@spextre.dev / 1234<br>Google & GitHub buttons work in demo mode.</p>
+    <p id="authError" style="color:#f87171;font-size:12px;margin-top:8px;display:none"></p>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD - HIDDEN UNTIL LOGIN - FIXED ============ -->
+<div id="app" class="app">
+  <div class="sidebar">
+    <div class="logo">✦ <span>Spextre</span></div>
+    <div class="nav-item active" onclick="showPage('dashboard',this)">🏠 Dashboard</div>
+    <div class="nav-item" onclick="showPage('snippets',this)">✂️ Snippets</div>
+    <div class="nav-item" onclick="showPage('repo',this)">📁 Repository</div>
+    <div class="section-label">Arie (code editor)</div>
+    <div class="nav-item" onclick="showPage('arie',this)">💻 Arie Editor</div>
+    <div class="nav-item" onclick="showPage('teams',this)">👥 Teams</div>
+    <div class="nav-item" onclick="showPage('opensource',this)">🌍 Open source</div>
+    <div class="nav-item" onclick="showPage('badges',this)">🏅 Badges</div>
+    <div class="bottom">
+      <div class="nav-item" onclick="showPage('settings',this)">⚙️ Settings</div>
+      <div style="display:flex;gap:10px;align-items:center;padding:10px"><div class="avatar" id="avatarLetter">N</div><div style="flex:1;overflow:hidden"><b style="font-size:13px" id="userNameDisplay">Nife</b><br><span style="font-size:11px;color:#8a94a8" id="userEmailDisplay">nife@spextre.dev</span></div><span style="cursor:pointer" onclick="logout()" title="Log out">🚪</span></div>
+    </div>
+  </div>
+  <div class="main">
+    <div id="page-dashboard">
+      <div class="topbar"><div class="search">🔍 <input placeholder="Search resources" onkeyup="filterSnippets(this.value)"></div><div class="top-right"><div class="icon-btn">🔔</div><div class="icon-btn">✨</div><div class="avatar" id="avatarTop">N</div></div></div>
+      <h1>Good evening, <span id="greetName">Nife</span></h1><p class="sub">Here's what you've been working on</p>
+      <div class="card2"><div style="display:flex;justify-content:space-between"><b style="font-size:13px">🔥 Current streak</b><span style="font-size:11px;color:#8a94a8">15 days to reach your 30-day streak</span></div><div style="display:flex;gap:16px;align-items:center;margin-top:12px"><div><div class="streak-num">15</div><small style="color:#8a94a8">Current streak</small></div><div style="flex:1;text-align:center"><div class="streak-num">42</div><small style="color:#8a94a8">Longest streak</small></div><div style="text-align:right">🔥<br><small style="color:#8a94a8">Un-stopped</small></div></div><div class="progress"><div></div></div><div style="display:flex;gap:8px;margin-top:12px"><span class="badge">✅ Active today</span><span class="badge">📈 96% monthly activity</span></div></div>
+      <div class="stats"><div class="card2 stat active"><small>TOTAL SNIPPETS</small><br><b id="statTotal">247</b> <span class="up">+12%</span><br><small>All time</small></div><div class="card2 stat"><small>REPOSITORIES</small><br><b>18</b> <span class="up">+3 ↑</span><br><small>Connected</small></div><div class="card2 stat"><small>STARS RECEIVED</small><br><b id="statStars">34</b> <span class="up">+7 ↑</span><br><small>This month</small></div><div class="card2 stat"><small>BADGES EARNED</small><br><b>84</b> <span class="up">+24%</span><br><small>Total</small></div></div>
+      <div class="grid2"><div class="card2"><div style="display:flex;justify-content:space-between"><b>Recent Snippets</b><a href="#" onclick="showPage('snippets',null);return false">VIEW ALL →</a></div><div id="recentList"></div></div><div class="card2"><div style="display:flex;justify-content:space-between"><b>⭐ Popular snippets</b><a href="#" onclick="showPage('snippets',null);return false">VIEW ALL →</a></div><div id="popularList"></div></div></div>
+    </div>
+    <div id="page-snippets" style="display:none">
+      <div class="topbar"><div class="search">🔍 <input placeholder="Search snippets..." onkeyup="filterSnippets(this.value)"></div><div class="top-right"><div class="icon-btn">🔔</div><div class="avatar">N</div></div></div>
+      <div class="snip-top"><div class="card2">👤 <small style="color:#8a94a8">MY SNIPPETS</small><br><b style="font-size:22px" id="myCount">3</b></div><div class="card2">⭐ <small style="color:#8a94a8">STARS RECEIVED</small><br><b style="font-size:22px" id="myStars">280</b></div><div class="card2">✂️ <small style="color:#8a94a8">SPLITS</small><br><b style="font-size:22px">10</b></div></div>
+      <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap"><button class="btn-blue" onclick="openCreate()">+ New Snippet</button><button class="btn-ghost" onclick="showPage('arie',null)">💻 Open Arie Editor</button><span style="font-size:12px;color:#8a94a8" id="showingText">Showing snippets</span></div>
+      <div class="snip-grid" id="snipGrid"></div>
+      <div class="card2" id="createForm" style="margin-top:16px;display:none;border-color:#2563eb"><h3>✏️ Create New Snippet</h3><input id="newTitle" placeholder="Title"><select id="newLang"><option>JavaScript</option><option>React</option><option>Python</option><option>CSS</option><option>Tailwind</option><option>HTML</option></select><input id="newDesc" placeholder="Short description"><textarea id="newCode" rows="6" placeholder="Paste your code here..."></textarea><div style="display:flex;gap:8px"><button class="btn-green" onclick="saveSnippet()">✅ Save Snippet</button><button class="btn-ghost" onclick="document.getElementById('createForm').style.display='none'">Cancel</button></div></div>
+    </div>
+    <div id="page-detail" style="display:none"><button onclick="showPage('snippets',null)" style="background:#1e293b;color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer;margin-bottom:12px">← Back to Snippets</button><div class="detail-grid"><div><h2 style="margin:12px 0" id="detailTitle">React useLocalStorage hook</h2><div class="code-box" id="detailCode">// code</div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn-blue" onclick="copyCode()">📋 Copy Code</button><button class="btn-ghost" onclick="starCurrent()">⭐ Star (<span id="detailStars">124</span>)</button><button class="btn-ghost" onclick="editInArie()">💻 Edit in Arie</button><button class="btn-ghost" style="color:#f87171" onclick="deleteCurrent()">🗑 Delete</button></div></div><div><div class="card2"><b>About this snippet</b><div style="font-size:13px;color:#8a94a8;line-height:1.8;margin-top:8px" id="detailAbout"></div></div><div class="card2" style="margin-top:12px"><b>Version History</b><div class="list-item"><span>v1.2 - Added error handling</span><small>Feb 1, 2024</small></div><div class="list-item"><span>v1.1 - Added loading state</span><small>Jan 15, 2024</small></div></div></div></div></div>
+    <div id="page-arie" style="display:none"><h1>💻 Arie - Code Editor</h1><p class="sub">Write, run, and save as snippet.</p><div class="tab-row"><button class="active" onclick="setArieLang('JavaScript',this)">JavaScript</button><button onclick="setArieLang('HTML',this)">HTML</button><button onclick="setArieLang('Python',this)">Python</button></div><div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap"><input id="arieTitle" placeholder="Snippet title" style="flex:1;margin:0"><select id="arieLang" style="width:160px;margin:0"><option>JavaScript</option><option>HTML</option><option>Python</option><option>React</option></select><button class="btn-blue" onclick="saveArieAsSnippet()">💾 Save as Snippet</button></div><div class="editor-grid"><div><textarea id="arieCode" class="editor-area" spellcheck="false">const name = "Nife";
+console.log("Hello " + name);
+console.log("Total 1 to 5 = " + (1+2+3+4+5));</textarea></div><div><div class="output" id="arieOutput">Click ▶ Run Code to see output...</div><button class="btn-green" style="margin-top:10px;width:100%" onclick="runArie()">▶ Run Code</button></div></div></div>
+    <div id="page-repo" style="display:none"><h1>Repository</h1><p class="sub">Your connected repos</p><div class="card2"><div class="list-item"><span>📁 spextre-web • React</span><span class="tag blue">Public</span></div><div class="list-item"><span>📁 api-snippets • Node</span><span class="tag green">Private</span></div></div></div>
+    <div id="page-teams" style="display:none"><h1>Teams</h1><div class="card2"><div class="list-item"><span>👤 John Doe - Admin</span><span>⭐ 124</span></div></div></div>
+    <div id="page-opensource" style="display:none"><h1>Open Source</h1><div class="card2">Community feed - all public snippets appear here.</div></div>
+    <div id="page-badges" style="display:none"><h1>Badges</h1><div style="display:flex;gap:12px;flex-wrap:wrap"><div class="card2">🏅<br><b>30-Day Streak</b></div><div class="card2">🔥<br><b>100 Stars</b></div></div></div>
+    <div id="page-settings" style="display:none"><h1>Settings</h1><div class="card2"><input id="settingsName" placeholder="Your name"><input id="settingsEmail" placeholder="Your email"><button class="btn-blue" onclick="saveSettings()">Save Settings</button><button class="btn-ghost" onclick="logout()" style="margin-left:8px">Log Out → Back to Landing Page</button></div></div>
+  </div>
+</div>
+<div class="toast" id="toast">Done!</div>
+
+<script>
+let authMode='login';
+let snippets = JSON.parse(localStorage.getItem('spextre_snippets')||'null') || [
+ {id:1,title:'React useLocalStorage hook',lang:'React',desc:'Persist state to localStorage with reactivity.',code:"import { useState, useEffect } from 'react';\n\nexport function useLocalStorage(key, initial){\n  const [value,setValue]=useState(()=>{ try{ const item=window.localStorage.getItem(key); return item?JSON.parse(item):initial; }catch{ return initial; } });\n  useEffect(()=>{ window.localStorage.setItem(key, JSON.stringify(value)); },[key,value]);\n  return [value,setValue];\n}",stars:124,views:'3.7K',date:'2 days ago'},
+ {id:2,title:'Python decorator for timing',lang:'Python',desc:'Measure execution time of any function.',code:"import time\ndef timer(func):\n    def wrapper(*a, **k):\n        s=time.time(); r=func(*a,**k); print(f'{func.__name__} took {time.time()-s:.2f}s'); return r\n    return wrapper",stars:89,views:'2.1K',date:'5 days ago'},
+ {id:3,title:'Tailwind gradient button group',lang:'Tailwind',desc:'Responsive group with glassmorphism effect.',code:"<div class='flex gap-2'><button class='px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg'>Save</button></div>",stars:67,views:'1.4K',date:'1 week ago'},
+];
+let currentId=1, currentFilter='';
+function saveSnippets(){ localStorage.setItem('spextre_snippets', JSON.stringify(snippets)); }
+function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',2400); }
+function scrollToId(id){ var el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); }
+function toggleFaq(btn){ btn.parentElement.classList.toggle('open'); btn.querySelector('span').textContent=btn.parentElement.classList.contains('open')?'—':'+'; }
+function openDemo(){ alert('Demo Video: Discover, copy and reuse code in seconds. Click Join Spextre to start!'); }
+function showPage(id,el){ ['dashboard','snippets','detail','repo','arie','teams','opensource','badges','settings'].forEach(p=>{ var e=document.getElementById('page-'+p); if(e) e.style.display=(p===id?'block':'none'); }); if(el){ document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active')); el.classList.add('active'); } window.scrollTo(0,0); }
+function openAuth(mode){ switchAuth(mode); document.getElementById('authOverlay').style.display='flex'; }
+function closeAuth(){ document.getElementById('authOverlay').style.display='none'; }
+function switchAuth(mode){ authMode=mode; document.getElementById('tabLogin').classList.toggle('active',mode==='login'); document.getElementById('tabSignup').classList.toggle('active',mode==='signup'); document.getElementById('signupNameWrap').style.display=mode==='signup'?'block':'none'; document.getElementById('authBtn').textContent=mode==='login'?'Log In →':'Create Account →'; document.getElementById('authSubtitle').textContent=mode==='login'?'Welcome back! Log in to continue.':'Create your free account to start saving snippets.'; }
+function demoLogin(){ finishLogin('Nife','nife@spextre.dev','Demo'); }
+function doAuth(){
+  var name=document.getElementById('authName').value.trim()||'Nife';
+  var email=document.getElementById('authEmail').value.trim(); var pass=document.getElementById('authPass').value.trim(); var err=document.getElementById('authError');
+  if(!email.includes('@')){ err.textContent='Please enter a valid email'; err.style.display='block'; return; }
+  if(pass.length<4){ err.textContent='Password must be at least 4 characters'; err.style.display='block'; return; }
+  if(authMode==='signup'){ var users=JSON.parse(localStorage.getItem('spextre_users')||'[]'); users.push({name,email,pass}); localStorage.setItem('spextre_users', JSON.stringify(users)); toast('✅ Account created! Welcome '+name); }
+  else { if(email==='demo@spextre.dev' && pass==='1234'){ name='Nife'; } else { var users2=JSON.parse(localStorage.getItem('spextre_users')||'[]'); var f=users2.find(u=>u.email===email && u.pass===pass); if(!f){ err.textContent='Wrong email or password. Try Demo or Sign Up.'; err.style.display='block'; return; } name=f.name; } }
+  localStorage.setItem('spextre_user', JSON.stringify({name,email,provider:'email'}));
+  finishLogin(name,email,'Email');
+}
+function loginWithGoogle(){
+  var name = prompt("DEMO Google Login\n\nIn real app, Google popup will open here.\nEnter your Google name to continue:", "Nife Google");
+  if(name===null) return;
+  var email = (name.toLowerCase().replace(/ /g,'.')+"@gmail.com");
+  localStorage.setItem('spextre_user', JSON.stringify({name,email,provider:'google'}));
+  finishLogin(name,email,'Google');
+}
+function loginWithGithub(){
+  var name = prompt("DEMO GitHub Login\n\nIn real app, GitHub popup will open here.\nEnter your GitHub username:", "nife-dev");
+  if(name===null) return;
+  var email = name.toLowerCase()+"@github.com";
+  localStorage.setItem('spextre_user', JSON.stringify({name,email,provider:'github'}));
+  finishLogin(name,email,'GitHub');
+}
+function finishLogin(name,email,provider){
+  document.getElementById('authOverlay').style.display='none';
+  document.getElementById('landingPage').style.display='none';
+  document.getElementById('app').style.display='flex';
+  document.getElementById('greetName').textContent=name.split(' ')[0];
+  document.getElementById('userNameDisplay').textContent=name;
+  document.getElementById('userEmailDisplay').textContent=email + (provider ? ' • via '+provider : '');
+  document.getElementById('avatarLetter').textContent=name[0].toUpperCase();
+  document.getElementById('avatarTop').textContent=name[0].toUpperCase();
+  document.getElementById('settingsName').value=name;
+  document.getElementById('settingsEmail').value=email;
+  showPage('dashboard', document.querySelector('.nav-item'));
+  render();
+  toast('✅ Welcome '+name+'! Logged in via '+(provider||'Email'));
+}
+function logout(){
+  localStorage.removeItem('spextre_user');
+  document.getElementById('app').style.display='none';
+  document.getElementById('landingPage').style.display='block';
+  window.scrollTo(0,0);
+  toast('👋 Logged out - back to Landing Page');
+}
+function saveSettings(){ var n=document.getElementById('settingsName').value; var e=document.getElementById('settingsEmail').value; localStorage.setItem('spextre_user', JSON.stringify({name:n,email:e,provider:'email'})); finishLogin(n,e,'Email'); toast('✅ Settings saved!'); }
+function render(){
+  var list=snippets.filter(s=> (s.title+s.lang+s.desc).toLowerCase().includes(currentFilter.toLowerCase()));
+  document.getElementById('snipGrid').innerHTML=list.map(s=>`<div class="snip-card" onclick="openDetail(${s.id})"><span class="tag ${s.lang==='React'?'blue':s.lang==='Python'?'green':'purple'}">${s.lang}</span><h3>${s.title}</h3><p>${s.desc}</p><div style="display:flex;justify-content:space-between;margin-top:10px;font-size:11px;color:#888"><span>⭐ ${s.stars} &nbsp; ${s.views} views</span><span>${s.date}</span></div></div>`).join('') || '<p style="color:#8a94a8">No snippets found.</p>';
+  document.getElementById('showingText').textContent='Showing '+list.length+' snippets';
+  document.getElementById('myCount').textContent=snippets.length;
+  document.getElementById('statTotal').textContent=244+snippets.length;
+  var totalStars=snippets.reduce((a,s)=>a+s.stars,0);
+  document.getElementById('myStars').textContent=totalStars; document.getElementById('statStars').textContent=totalStars;
+  document.getElementById('recentList').innerHTML=snippets.slice(0,4).map(s=>`<div class="list-item"><span>${s.title}</span><span class="tag blue">${s.lang}</span></div>`).join('');
+  document.getElementById('popularList').innerHTML=[...snippets].sort((a,b)=>b.stars-a.stars).slice(0,4).map(s=>`<div class="list-item"><span>${s.title} <small style="color:#888">• ${s.stars} stars</small></span><span>⭐</span></div>`).join('');
+}
+function filterSnippets(v){ currentFilter=v; render(); }
+function openCreate(){ showPage('snippets',null); document.getElementById('createForm').style.display='block'; document.getElementById('createForm').scrollIntoView(); }
+function saveSnippet(){ var t=document.getElementById('newTitle').value.trim(); var l=document.getElementById('newLang').value; var d=document.getElementById('newDesc').value.trim()||'My custom snippet'; var c=document.getElementById('newCode').value.trim(); if(!t||!c){ toast('⚠️ Please add Title and Code'); return; } snippets.unshift({id:Date.now(),title:t,lang:l,desc:d,code:c,stars:0,views:'0',date:'Just now'}); saveSnippets(); render(); document.getElementById('newTitle').value=''; document.getElementById('newDesc').value=''; document.getElementById('newCode').value=''; document.getElementById('createForm').style.display='none'; toast('✅ Saved!'); }
+function openDetail(id){ currentId=id; var s=snippets.find(x=>x.id===id); if(!s) return; document.getElementById('detailTitle').textContent=s.title; document.getElementById('detailCode').textContent=s.code; document.getElementById('detailStars').textContent=s.stars; document.getElementById('detailAbout').innerHTML='Author: '+document.getElementById('userNameDisplay').textContent+'<br>Created: '+s.date+'<br>Language: '+s.lang; showPage('detail',null); }
+function copyCode(){ var s=snippets.find(x=>x.id===currentId); if(s) navigator.clipboard.writeText(s.code); toast('📋 Code copied!'); }
+function starCurrent(){ var s=snippets.find(x=>x.id===currentId); s.stars++; saveSnippets(); render(); document.getElementById('detailStars').textContent=s.stars; toast('⭐ Starred!'); }
+function deleteCurrent(){ if(!confirm('Delete this snippet?')) return; snippets=snippets.filter(x=>x.id!==currentId); saveSnippets(); render(); showPage('snippets',null); toast('🗑 Deleted'); }
+function editInArie(){ var s=snippets.find(x=>x.id===currentId); document.getElementById('arieCode').value=s.code; document.getElementById('arieTitle').value=s.title; document.getElementById('arieLang').value=s.lang; showPage('arie',null); }
+function setArieLang(lang,btn){ document.getElementById('arieLang').value=lang; document.querySelectorAll('.tab-row button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+function runArie(){ var code=document.getElementById('arieCode').value; var lang=document.getElementById('arieLang').value; var out=document.getElementById('arieOutput'); if(lang==='HTML'){ out.innerHTML=code; return; } var logs=[]; var oldLog=console.log; console.log=function(...a){ logs.push(a.join(' ')); }; try{ new Function(code)(); out.textContent=logs.length?logs.join('\n'):'✅ Code ran with no output.'; }catch(e){ out.textContent='❌ Error:\n'+e.message; } console.log=oldLog; }
+function saveArieAsSnippet(){ var t=document.getElementById('arieTitle').value.trim()||'Untitled Arie Snippet'; var c=document.getElementById('arieCode').value; var l=document.getElementById('arieLang').value; if(!c.trim()){ toast('⚠️ Write some code first'); return; } snippets.unshift({id:Date.now(),title:t,lang:l,desc:'Created in Arie Editor',code:c,stars:0,views:'0',date:'Just now'}); saveSnippets(); render(); toast('✅ Saved from Arie to Snippets!'); showPage('snippets',null); }
+// FIXED: Always start on Landing Page unless user is already logged in
+window.onload=function(){
+  document.getElementById('landingPage').style.display='block';
+  document.getElementById('app').style.display='none';
+  render();
+  // If you want auto-login, uncomment the 4 lines below. For now it always starts on landing page for testing.
+  // var u=JSON.parse(localStorage.getItem('spextre_user')||'null');
+  // if(u){ finishLogin(u.name,u.email,u.provider); }
+};
+</script>
+</body>
+</html>
